@@ -97,37 +97,71 @@ jobs:
           pip3 install --upgrade nbconvert
           export JEKYLL_ENV=production
           bundle exec jekyll build
-      - name: Collect original Wix project figures
-        if: github.event_name == 'pull_request' && github.head_ref == 'wix-migration' && github.event.pull_request.head.repo.full_name == github.repository
-        run: |
-          set -euo pipefail
-          mkdir -p /tmp/wix-figures
-          while IFS=' ' read -r name media_id; do
-            curl --silent --show-error --fail --retry 2 --max-time 25 "https://static.wixstatic.com/media/$media_id" --output /tmp/wix-input
-            convert /tmp/wix-input -auto-orient -resize '1000x720>' -strip -quality 85 "/tmp/wix-figures/$name.webp"
-            echo "WIX_FIGURE_READY $name"
-          done <<'FIGURES'
-          rising-bubble-domain 41f80f_54ceae5b250a41d0b5615acb9b7ac25b~mv2.png
-          rising-bubble-case-one 41f80f_d6797750575147c7953952dd42730047~mv2.png
-          rising-bubble-case-two 41f80f_b81ff999c988424f88aefbd49248ddda~mv2.png
-          rising-bubble-evolution 41f80f_a08a11104f9f4814a73250eb4e4344c7~mv2.png
-          vawt-reference 41f80f_522def2d136040dc806eccd4187c4118~mv2.jpg
-          vawt-tilt-definition 41f80f_56c6487730074bf2b0d723aa1f4b7d67~mv2.png
-          vawt-optimized 41f80f_fffbf6188f714838b503730a5596f40d~mv2.jpg
-          cavity-cover 41f80f_8788a1f3f1ba4b1a9894d8a38923b0c2~mv2.jpeg
-          cavity-geometries 41f80f_06d70aad7ce24985a325a13e6c9b6812~mv2.png
-          cavity-dynamic-pressure 41f80f_4917e72ccfae407fbfa3a9944d790737~mv2.jpeg
-          cavity-velocity 41f80f_592fdbd7127047f38bf01a514c6dafcf~mv2.jpeg
-          thin-haul-cover 41f80f_8dec60e6e3e3457f95b5b90ddef48f69~mv2.png
-          thin-haul-mission 41f80f_bfe2c2e57813474abc4665e57261f3ec~mv2.png
-          sindy-equation 41f80f_ee6ead0ccfee46bcb9f9b08776f95fd5~mv2.png
-          FIGURES
-          tar -C /tmp/wix-figures -czf /tmp/wix-figures.tar.gz .
-          base64 -w 3072 /tmp/wix-figures.tar.gz | sed 's/^/WIX_FIGURE_DATA /'
       - name: Purge unused CSS 🧹
         run: |
           npm install -g purgecss
           purgecss -c purgecss.config.js
+      - name: Verify the revised pages and prepare the browser review
+        if: github.event_name == 'pull_request' && github.head_ref == 'wix-migration' && github.event.pull_request.head.repo.full_name == github.repository
+        run: |
+          bundle exec al-folio upgrade overrides audit
+          if [ -f .al-folio-overrides.yml ]; then
+            printf 'ACADEMIC_OVERRIDE '
+            base64 -w 0 .al-folio-overrides.yml
+            printf '\n'
+          fi
+          python - <<'PY'
+          from base64 import b64encode
+          from pathlib import Path
+          import re
+          from tarfile import open as tar_open
+
+          root = Path("_site")
+          home = (root / "index.html").read_text()
+          publications = re.search(r'<h2[^>]*id="selected-publications"[^>]*>(.*?)</h2>', home, re.S)
+          assert publications and "Selected Publications" in publications.group(1)
+          assert "ghorbanpoor2024vawt" in home
+          search = re.search(r'<button[^>]*id="search-toggle"[^>]*>(.*?)</button>', home, re.S)
+          assert search and "fa-magnifying-glass" in search.group(1) and "ctrl k" not in search.group(1).lower()
+
+          cv = (root / "cv/index.html").read_text()
+          for label in ("SHAP", "Graduate researcher", "Teaching assistant", "First-author peer-reviewed article", "Graduate tuition waiver", "Advanced Learning Algorithms", "IELTS 8.0"):
+              assert label in cv, f"CV content missing: {label}"
+
+          projects = root / "projects"
+          for page, image in {
+              "vawt-optimization": "vawt-optimized",
+              "varbayes-sindy": "sindy-equation",
+              "cavity-flow": "cavity-velocity",
+              "rising-bubble": "rising-bubble-case-two",
+              "thin-haul-aircraft": "thin-haul-mission",
+          }.items():
+              asset = f"assets/img/projects/{image}.webp"
+              assert (root / asset).stat().st_size > 0
+              assert asset in (projects / page / "index.html").read_text()
+
+          archive_path = Path("/tmp/academic-v2-review.tar.gz")
+          permitted_pages = {"index.html", "404.html", "research", "publications", "projects", "cv"}
+          asset_dirs = {"css", "js", "sass", "fonts", "webfonts"}
+          images = ("alireza-ghorbanpoor", "vawt-flow", "favicon", "apple-touch-icon")
+          with tar_open(archive_path, "w:gz") as archive:
+              for file in sorted(root.rglob("*")):
+                  if not file.is_file():
+                      continue
+                  relative = file.relative_to(root)
+                  parts = relative.parts
+                  page = parts[0] in permitted_pages and file.suffix == ".html"
+                  script = len(parts) > 2 and parts[0] == "assets" and parts[1] in asset_dirs
+                  image = parts[0] == "assets" and file.name.startswith(images)
+                  support = len(parts) == 1 and (file.name.startswith(images) or file.name in {"search.json", "index.json"})
+                  if page or script or image or support:
+                      archive.add(file, arcname=str(relative), recursive=False)
+
+          print("Verified the revised home page, CV, and project figures.")
+          encoded = b64encode(archive_path.read_bytes()).decode()
+          for offset in range(0, len(encoded), 3072):
+              print("ACADEMIC_V2_DATA " + encoded[offset:offset + 3072])
+          PY
       - name: Upload site preview
         if: github.event_name == 'pull_request'
         uses: actions/upload-artifact@v7
