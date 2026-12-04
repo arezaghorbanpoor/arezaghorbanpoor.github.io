@@ -22,24 +22,24 @@ cv:
           - "Thesis: Experimental Investigation of the Depth of Penetration of Bubbles in Various Nozzles with Water Jets."
           - Supervised by Nader Dizadji.
     Research Experience:
-      - bullet: "**2026 · Explainable machine learning for imbalanced data.** Developed a gradient-boosting workflow using orthogonal-array resampling, Optuna, and stratified five-fold cross-validation. Used SHAP for feature ranking and evaluated top-N feature subsets."
-      - bullet: "**2025–2026 · Probabilistic equation discovery.** Developed VarBayes-Sindy, with standard and collapsed variational inference, six synthetic benchmarks, and joint posterior coefficient draws."
-      - bullet: "**2025 · Turbulence-closure assessment.** Compared four k–omega-family closures in steady RANS at Reynolds number 200,000 around the E387 airfoil. Examined lift against experimental data, mesh sensitivity, and convergence."
-      - bullet: "**2023 · Research assistant, Fluid Mechanics Laboratory, Islamic Azad University.** Designed and tested twin cross-plunging jets in a water tank and measured penetration depths and visualized flow structures."
-      - bullet: "**2020–2023 · Graduate researcher, Amirkabir University of Technology.** Used sliding-mesh 3D URANS and near-wall mesh treatment for wind turbine simulations, compared results with reference data, and coupled CFD with surrogate-based optimization. Ran selected cases on Windows multicore nodes and gained practical experience with selected OpenFOAM runs on Linux HPC."
+      - bullet: "**2026 � Explainable machine learning for imbalanced data.** Developed a gradient-boosting workflow using orthogonal-array resampling, Optuna, and stratified five-fold cross-validation. Used SHAP for feature ranking and evaluated top-N feature subsets."
+      - bullet: "**2025-2026 � Probabilistic equation discovery.** Developed VarBayes-Sindy, with standard and collapsed variational inference, six synthetic benchmarks, and joint posterior coefficient draws."
+      - bullet: "**2025 � Turbulence-closure assessment.** Compared four k-omega-family closures in steady RANS at Reynolds number 200,000 around the E387 airfoil. Examined lift against experimental data, mesh sensitivity, and convergence."
+      - bullet: "**2023 � Research assistant, Fluid Mechanics Laboratory, Islamic Azad University.** Designed and tested twin cross-plunging jets in a water tank and measured penetration depths and visualized flow structures."
+      - bullet: "**2020-2023 � Graduate researcher, Amirkabir University of Technology.** Used sliding-mesh 3D URANS and near-wall mesh treatment for wind turbine simulations, compared results with reference data, and coupled CFD with surrogate-based optimization. Ran selected cases on Windows multicore nodes and gained practical experience with selected OpenFOAM runs on Linux HPC."
       - bullet: "**Graduate CFD projects.** Implemented a control-volume finite-element cavity-flow solver in MATLAB and Python. Analysed turbulent channel-flow data in MATLAB during LES coursework, including spatial filtering, vorticity, and exploratory dynamic Smagorinsky stress calculations."
-      - bullet: "**Undergraduate design projects.** Participated in the 2018–19 AIAA thin-haul aircraft design competition and completed a conceptual design study of the Boeing 767-400."
+      - bullet: "**Undergraduate design projects.** Participated in the 2018-19 AIAA thin-haul aircraft design competition and completed a conceptual design study of the Boeing 767-400."
     Teaching and Mentoring:
-      - bullet: "**Ongoing · Research mentor.** Advise a student on OpenFOAM setup and validation planning for a VAWT blade vortex-generator study covering aerodynamic and aeroacoustic effects."
-      - bullet: "**2023–2025 · Teaching assistant, Amirkabir University of Technology.** Supported CFD I in Fall 2023 and Fall 2025 and graduate CFD II in Winter 2024. Assessed assignments and provided feedback on numerical methods and turbulence modelling."
-      - bullet: "**2023–2025 · Research advisor, Dana I Laboratory, Amirkabir University of Technology.** Mentored students on turbine CFD case setup, simulations, and validation."
+      - bullet: "**Ongoing � Research mentor.** Advise a student on OpenFOAM setup and validation planning for a VAWT blade vortex-generator study covering aerodynamic and aeroacoustic effects."
+      - bullet: "**2023-2025 � Teaching assistant, Amirkabir University of Technology.** Supported CFD I in Fall 2023 and Fall 2025 and graduate CFD II in Winter 2024. Assessed assignments and provided feedback on numerical methods and turbulence modelling."
+      - bullet: "**2023-2025 � Research advisor, Dana I Laboratory, Amirkabir University of Technology.** Mentored students on turbine CFD case setup, simulations, and validation."
     Publications:
       - title: Aerodynamic performance improvement of 3-PB VAWT using blades with optimized tilted angles
         publisher: Cleaner Engineering and Technology
         date: "2024-10"
         url: https://doi.org/10.1016/j.clet.2024.100801
         summary: First-author peer-reviewed article, volume 22, 100801.
-      - title: Comparison of k–omega Turbulence Models in Steady State Simulations at Low Reynolds Numbers Around the E387 Airfoil
+      - title: Comparison of k-omega Turbulence Models in Steady State Simulations at Low Reynolds Numbers Around the E387 Airfoil
         publisher: ResearchGate
         date: "2025-09"
         url: https://doi.org/10.13140/RG.2.2.30258.88002
@@ -55,7 +55,7 @@ cv:
       - title: Top 15% of M.Sc. program
         date: "2023"
         awarder: Amirkabir University of Technology
-      - title: Top 5% in Iran’s national M.Sc. entrance exam
+      - title: Top 5% in Iran's national M.Sc. entrance exam
         date: "2020"
         summary: Ranked 42nd among 1,200 candidates.
       - title: Graduate tuition waiver
@@ -67,7 +67,17 @@ cv:
       - name: CFD and scientific computing
         keywords: [ANSYS Fluent, OpenFOAM, MATLAB, Python, URANS, sliding meshes, turbulence modelling, numerical benchmarking]
       - name: Optimization and machine learning
-        keywords: [PyTorch, Pyro, scikit-learn, design of experiments, neural-network surrogates, genetic algorithms, sparse equation discovery, Bayesian inference]
+        keywords:
+          [
+            PyTorch,
+            Pyro,
+            scikit-learn,
+            design of experiments,
+            neural-network surrogates,
+            genetic algorithms,
+            sparse equation discovery,
+            Bayesian inference,
+          ]
       - name: CAD and meshing
         keywords: [SpaceClaim, ICEM CFD, SolidWorks, Fluent Meshing]
     Certificates:
