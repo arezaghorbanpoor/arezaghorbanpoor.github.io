@@ -97,6 +97,33 @@ jobs:
           pip3 install --upgrade nbconvert
           export JEKYLL_ENV=production
           bundle exec jekyll build
+      - name: Collect original Wix project figures
+        if: github.event_name == 'pull_request' && github.head_ref == 'wix-migration' && github.event.pull_request.head.repo.full_name == github.repository
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/wix-figures
+          while IFS=' ' read -r name media_id; do
+            curl --silent --show-error --fail --retry 2 --max-time 25 "https://static.wixstatic.com/media/$media_id" --output /tmp/wix-input
+            convert /tmp/wix-input -auto-orient -resize '1000x720>' -strip -quality 85 "/tmp/wix-figures/$name.webp"
+            echo "WIX_FIGURE_READY $name"
+          done <<'FIGURES'
+          rising-bubble-domain 41f80f_54ceae5b250a41d0b5615acb9b7ac25b~mv2.png
+          rising-bubble-case-one 41f80f_d6797750575147c7953952dd42730047~mv2.png
+          rising-bubble-case-two 41f80f_b81ff999c988424f88aefbd49248ddda~mv2.png
+          rising-bubble-evolution 41f80f_a08a11104f9f4814a73250eb4e4344c7~mv2.png
+          vawt-reference 41f80f_522def2d136040dc806eccd4187c4118~mv2.jpg
+          vawt-tilt-definition 41f80f_56c6487730074bf2b0d723aa1f4b7d67~mv2.png
+          vawt-optimized 41f80f_fffbf6188f714838b503730a5596f40d~mv2.jpg
+          cavity-cover 41f80f_8788a1f3f1ba4b1a9894d8a38923b0c2~mv2.jpeg
+          cavity-geometries 41f80f_06d70aad7ce24985a325a13e6c9b6812~mv2.png
+          cavity-dynamic-pressure 41f80f_4917e72ccfae407fbfa3a9944d790737~mv2.jpeg
+          cavity-velocity 41f80f_592fdbd7127047f38bf01a514c6dafcf~mv2.jpeg
+          thin-haul-cover 41f80f_8dec60e6e3e3457f95b5b90ddef48f69~mv2.png
+          thin-haul-mission 41f80f_bfe2c2e57813474abc4665e57261f3ec~mv2.png
+          sindy-equation 41f80f_ee6ead0ccfee46bcb9f9b08776f95fd5~mv2.png
+          FIGURES
+          tar -C /tmp/wix-figures -czf /tmp/wix-figures.tar.gz .
+          base64 -w 3072 /tmp/wix-figures.tar.gz | sed 's/^/WIX_FIGURE_DATA /'
       - name: Purge unused CSS 🧹
         run: |
           npm install -g purgecss
