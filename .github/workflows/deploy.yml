@@ -101,35 +101,6 @@ jobs:
         run: |
           npm install -g purgecss
           purgecss -c purgecss.config.js
-      - name: Package the browser review
-        if: github.event_name == 'pull_request' && github.head_ref == 'wix-migration' && github.event.pull_request.head.repo.full_name == github.repository
-        run: |
-          python - <<'PY'
-          from base64 import b64encode
-          from pathlib import Path
-          from tarfile import open as tar_open
-
-          root = Path("_site")
-          permitted_pages = {"index.html", "404.html", "research", "publications", "projects", "cv"}
-          asset_dirs = {"css", "js", "sass", "fonts", "webfonts"}
-          images = ("alireza-ghorbanpoor", "vawt-flow", "favicon", "apple-touch-icon")
-          with tar_open("/tmp/academic-site-review.tar.gz", "w:gz") as archive:
-              for file in sorted(root.rglob("*")):
-                  if not file.is_file():
-                      continue
-                  relative = file.relative_to(root)
-                  parts = relative.parts
-                  page = parts[0] in permitted_pages and file.suffix == ".html"
-                  script = len(parts) > 2 and parts[0] == "assets" and parts[1] in asset_dirs
-                  image = parts[0] == "assets" and file.name.startswith(images)
-                  support = len(parts) == 1 and (file.name.startswith(images) or file.name in {"search.json", "index.json"})
-                  if page or script or image or support:
-                      archive.add(file, arcname=str(relative), recursive=False)
-
-          encoded = b64encode(Path("/tmp/academic-site-review.tar.gz").read_bytes()).decode()
-          for offset in range(0, len(encoded), 3072):
-              print("SITE_PREVIEW_DATA " + encoded[offset:offset + 3072])
-          PY
       - name: Upload site preview
         if: github.event_name == 'pull_request'
         uses: actions/upload-artifact@v7
