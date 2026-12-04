@@ -28,5 +28,3 @@ I used XFLR5 for early lift and pitching-moment calculations. I used AVL and Adv
 
 - [Team design report](https://41f80f15-92a1-4434-89fe-eac189b5cc89.usrfiles.com/ugd/41f80f_abaeb7122cf2413f8e89d79da99c11ae.pdf)
 - [Competition request for proposal](https://41f80f15-92a1-4434-89fe-eac189b5cc89.usrfiles.com/ugd/41f80f_c8cd18ea050c46e19ef3d91ab83fbaa5.pdf)
-
-[Original Wix write-up](https://arezaghorbanpoor.wixsite.com/homepage/post/2018-19-aiaa-undergraduate-team-aircraft-thin-haul-transport-and-air-taxi)

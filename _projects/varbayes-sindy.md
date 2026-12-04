@@ -31,5 +31,3 @@ The release includes six synthetic systems. The Lotka–Volterra notebook walks 
 - [Source code and runnable examples](https://github.com/arezaghorbanpoor/varbayes-sindy)
 - [Lotka–Volterra notebook](https://github.com/arezaghorbanpoor/varbayes-sindy/blob/main/notebooks/LV_example.ipynb)
 - [Archived software release](https://doi.org/10.5281/zenodo.24748233)
-
-[Original Wix write-up](https://arezaghorbanpoor.wixsite.com/homepage/post/discovering-equations-with-uncertainty-extending-sindy-with-variational-inference)

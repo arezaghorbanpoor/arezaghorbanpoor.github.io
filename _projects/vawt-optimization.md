@@ -35,5 +35,3 @@ The optimized configuration used tilt angles of 30°, 31°, and 30° across the 
 </figure>
 
 [Read the peer-reviewed article](https://doi.org/10.1016/j.clet.2024.100801).
-
-[Original Wix write-up](https://arezaghorbanpoor.wixsite.com/homepage/post/aerodynamic-performance-improvement-of-3-pb-vertical-axis-wind-turbine)
