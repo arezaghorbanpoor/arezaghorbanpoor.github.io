@@ -22,10 +22,3 @@ I’m interested in wall-bounded turbulence, momentum and heat transport, and ho
 
 - [Wind turbine blade optimization]({{ '/projects/vawt-optimization/' | relative_url }}) — 3D URANS, a neural-network surrogate, and genetic-algorithm search for a three-part-blade rotor.
 - [VarBayes-Sindy]({{ '/projects/varbayes-sindy/' | relative_url }}) — standard and collapsed variational inference for sparse ODE discovery, with reproducible benchmark examples.
-
-<section class="pt-3" style="clear: both" aria-labelledby="selected-publications">
-  <h2 id="selected-publications">
-    <a href="{{ '/publications/' | relative_url }}" style="color: inherit">Selected Publications</a>
-  </h2>
-  {% include selected_papers.liquid %}
-</section>
