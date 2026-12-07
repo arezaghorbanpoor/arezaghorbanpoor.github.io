@@ -2,7 +2,7 @@
 layout: about
 title: About
 permalink: /
-subtitle: Computational aerodynamics · Numerical modelling · Scientific machine learning
+subtitle: Computational Fluid Dynamics · Scientific machine learning · Uncertainty Quantification 
 profile:
   align: right
   image: alireza-ghorbanpoor.jpg
