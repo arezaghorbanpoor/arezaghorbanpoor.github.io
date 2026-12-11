@@ -2,7 +2,7 @@
 layout: page
 title: Research
 permalink: /research/
-description: Unsteady flows, wind energy, and interpretable data-driven modelling.
+description: Unsteady flows, wind energy, and interpretable data-driven modeling.
 nav: true
 nav_order: 1
 ---

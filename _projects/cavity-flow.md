@@ -2,7 +2,7 @@
 layout: page
 title: "Two-dimensional cavity-flow solver"
 permalink: /projects/cavity-flow/
-description: "A control-volume finite-element solver in MATLAB and Python, illustrated with cavity geometries and pressure and velocity contours."
+description: "A control-volume finite-element solver in MATLAB and Python, illustrated with cavity geometries, pressure contours, and velocity contours."
 importance: 3
 img: /assets/img/projects/cavity-cover.webp
 img_alt: "Flow-field visualization from the two-dimensional cavity-flow study"
@@ -10,7 +10,7 @@ img_alt: "Flow-field visualization from the two-dimensional cavity-flow study"
 
 ## CFD II project
 
-The project investigated transient incompressible flow in five two-dimensional cavity geometries with inlets and outlets. Changes to the geometry and boundary placement allowed comparison of recirculation and pressure and velocity distributions across cases.
+The project investigated transient incompressible flow in five two-dimensional cavity geometries with inlets and outlets. Changes to the geometry and boundary placement allowed comparison of recirculation, pressure, and velocity distributions across cases.
 
 <figure class="my-4">
   <img src="{{ '/assets/img/projects/cavity-geometries.webp' | relative_url }}" alt="Five cavity geometries with different inlet and outlet arrangements" class="img-fluid rounded d-block mx-auto" style="max-width: min(100%, 35rem)" loading="lazy">

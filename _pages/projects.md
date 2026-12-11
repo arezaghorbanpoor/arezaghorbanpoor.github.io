@@ -18,8 +18,7 @@ nav_order: 3
               <img
                 src="{{ project.img | relative_url }}"
                 alt="{{ project.img_alt | escape }}"
-                class="card-img-top"
-                style="aspect-ratio: 16 / 9; width: 100%; object-fit: contain; padding: 0.5rem; background: var(--global-code-bg-color)"
+                class="card-img-top project-card-img"
                 loading="lazy"
               >
             {% endif %}

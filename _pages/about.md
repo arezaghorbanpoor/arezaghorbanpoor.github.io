@@ -2,10 +2,11 @@
 layout: about
 title: About
 permalink: /
-subtitle: Computational Fluid Dynamics · Scientific machine learning · Uncertainty Quantification 
+subtitle: Computational Fluid Dynamics · Scientific Machine Learning · Uncertainty Quantification
 profile:
   align: right
   image: alireza-ghorbanpoor.jpg
+  image_alt: Portrait of Alireza Ghorbanpoor
   image_circular: false
 social: true
 announcements:

@@ -5,7 +5,7 @@ permalink: /projects/varbayes-sindy/
 description: "A PySINDy extension for sparse equation discovery with standard and collapsed variational inference and joint coefficient draws."
 importance: 2
 img: /assets/img/projects/sindy-equation.webp
-img_alt: "Sparse equation discovery model from the original SINDy write-up"
+img_alt: "Sparse equation discovery model relating state derivatives to candidate functions and Bayesian coefficients"
 ---
 
 ## Discovering dynamical equations from data
@@ -13,7 +13,9 @@ img_alt: "Sparse equation discovery model from the original SINDy write-up"
 Sparse Identification of Nonlinear Dynamics (SINDy) fits state derivatives using a library of candidate terms, such as polynomials and state interactions. Most terms are expected to be inactive. VarBayes-Sindy adds a Bayesian regression model so the fitted equations can be inspected alongside uncertainty in their coefficients.
 
 <figure class="my-4">
-  <img src="{{ '/assets/img/projects/sindy-equation.webp' | relative_url }}" alt="SINDy model equation reproduced from the original write-up" class="img-fluid rounded d-block mx-auto" style="max-width: min(100%, 35rem)" loading="lazy">
+  <div class="equation-figure text-center">
+    $$\dot{X} \approx \Theta(X)\,\beta$$
+  </div>
   <figcaption class="caption text-center">The SINDy model relates time derivatives to a library of candidate functions and sparse coefficients.</figcaption>
 </figure>
 

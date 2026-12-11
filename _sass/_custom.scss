@@ -1,0 +1,64 @@
+// Site-specific visual, accessibility, and responsive layout fixes
+
+// 1. Make sticky navbar and expanded mobile dropdown opaque (fixes content bleed-through)
+.navbar {
+  opacity: 1;
+}
+
+// 2. Lift back-to-top button above the 2-line fixed footer on narrow mobile screens
+@media (max-width: 575.98px) {
+  #back-to-top {
+    bottom: 4.5rem !important;
+  }
+}
+
+// 3. Improve WCAG AA contrast on publication year headings (replaces faint --global-divider-color)
+.publications h2.bibliography {
+  color: var(--global-text-color-light);
+}
+
+// 4. Fix CV timeline bullet overlap & mobile Contact Information clipping
+.cv {
+  ul.list-group,
+  ul.timeline,
+  ul.timeline li {
+    list-style: none;
+  }
+
+  table.table-cv td {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  @media (max-width: 575.98px) {
+    table.table-cv tr {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 0.4rem;
+    }
+
+    table.table-cv td {
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+    }
+  }
+}
+
+// 5. Consistent project card image styling (replaces inline styles & pale lavender background)
+.projects .project-card-img {
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  object-fit: contain;
+  padding: 0.5rem;
+  background-color: var(--global-card-bg-color);
+  border-bottom: 1px solid var(--global-divider-color);
+}
+
+// 6. MathJax display block spacing on project pages
+.equation-figure {
+  padding: 1.25rem 1rem;
+  border-radius: 0.375rem;
+  background-color: var(--global-card-bg-color);
+  border: 1px solid var(--global-divider-color);
+  overflow-x: auto;
+}
