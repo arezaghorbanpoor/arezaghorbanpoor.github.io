@@ -33,5 +33,3 @@ The two examples below show contours taken from different cavity configurations.
   <img src="{{ '/assets/img/projects/cavity-velocity.webp' | relative_url }}" alt="Velocity-magnitude contour in cavity configuration D" class="img-fluid rounded d-block mx-auto" style="max-width: min(100%, 35rem)" loading="lazy">
   <figcaption class="caption text-center">Velocity magnitude for cavity configuration D.</figcaption>
 </figure>
-
-[Download the original MATLAB project report](https://41f80f15-92a1-4434-89fe-eac189b5cc89.usrfiles.com/ugd/41f80f_8ee4dad851774264a2fbd513e875838b.pdf).
