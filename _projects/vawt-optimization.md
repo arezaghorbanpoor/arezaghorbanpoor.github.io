@@ -26,7 +26,7 @@ I used three-dimensional unsteady RANS with a sliding mesh to model the rotating
 The optimized configuration used tilt angles of 30°, 31°, and 30° across the three blade segments. Compared with the reference rotor, it increased the mean total torque coefficient by 42.99% at the operating point with the largest reported gain, a tip-speed ratio of 0.89. The study found that most of the aerodynamic benefit occurred on the downwind side of the rotor. Performance varied with operating point.
 
 <figure class="my-4">
-  <img src="{{ '/assets/img/projects/vawt-reference.webp' | relative_url }}" alt="Original wind turbine visualization from the Wix project" class="img-fluid rounded d-block mx-auto" style="max-width: min(100%, 53rem)" loading="lazy">
+  <img src="{{ '/assets/img/projects/vawt-reference.webp' | relative_url }}" alt="Reference three-part-blade vertical-axis wind turbine geometry" class="img-fluid rounded d-block mx-auto" style="max-width: min(100%, 53rem)" loading="lazy">
   <figcaption class="caption text-center">Visualization from the M.Sc. wind turbine study.</figcaption>
 </figure>
 <figure class="my-4">

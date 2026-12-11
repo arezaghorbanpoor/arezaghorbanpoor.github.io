@@ -10,7 +10,7 @@ img_alt: "Comparison of the simulated and reference bubble outlines for the seco
 
 ## Benchmark setup
 
-The Hysing benchmark starts with a lighter circular bubble of radius 0.25 in a 1-by-2 rectangular domain. Its initial centre is at (0.5, 0.5). Buoyancy drives the bubble upward, and the benchmark varies the density and viscosity contrast and surface tension between two cases. The top and bottom walls are no-slip and the side walls are slip boundaries.
+The Hysing benchmark starts with a lighter circular bubble of radius 0.25 in a 1-by-2 rectangular domain. Its initial center is at (0.5, 0.5). Buoyancy drives the bubble upward, and the benchmark varies the density and viscosity contrast and surface tension between two cases. The top and bottom walls are no-slip and the side walls are slip boundaries.
 
 <figure class="my-4">
   <img src="{{ '/assets/img/projects/rising-bubble-domain.webp' | relative_url }}" alt="Rectangular simulation domain with the bubble near the lower wall" class="img-fluid rounded d-block mx-auto" style="max-width: min(100%, 35rem)" loading="lazy">
@@ -38,5 +38,5 @@ In the first case, the bubble stayed relatively compact, with a mild depression 
   <figcaption class="caption text-center">Time evolution of the interface in case two.</figcaption>
 </figure>
 
-- [Simulation report](https://41f80f15-92a1-4434-89fe-eac189b5cc89.usrfiles.com/ugd/41f80f_21a33db55c1444a6bb3d16f1eefdb6e8.pdf)
+- [Simulation report]({{ '/assets/pdf/rising-bubble-simulation-report.pdf' | relative_url }})
 - [Benchmark definition](https://wwwold.mathematik.tu-dortmund.de/~featflow/en/benchmarks/cfdbenchmarking/bubble/bubble_configurations.html)

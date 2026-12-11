@@ -1,0 +1,55 @@
+{% assign socials = site.data.socials %}
+{% if socials %}
+  {% for social in socials %}
+    {% assign key = social[0] %}
+    {% assign val = social[1] %}
+    {% if val and val != '' %}
+      {% case key %}
+        {% when 'email' %}
+          <a href="mailto:{{ val | encode_email }}" title="Email" aria-label="Email">
+            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+          </a>
+        {% when 'github_username' %}
+          <a
+            href="https://github.com/{{ val }}"
+            title="GitHub"
+            aria-label="GitHub"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <i class="fa-brands fa-github" aria-hidden="true"></i>
+          </a>
+        {% when 'linkedin_username' %}
+          <a
+            href="https://www.linkedin.com/in/{{ val }}"
+            title="LinkedIn"
+            aria-label="LinkedIn"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+          </a>
+        {% when 'scholar_userid' %}
+          <a
+            href="https://scholar.google.com/citations?user={{ val }}"
+            title="Google Scholar"
+            aria-label="Google Scholar"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <i class="ai ai-google-scholar" aria-hidden="true"></i>
+          </a>
+        {% when 'research_gate_profile' %}
+          <a
+            href="https://www.researchgate.net/profile/{{ val }}/"
+            title="ResearchGate"
+            aria-label="ResearchGate"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <i class="ai ai-researchgate" aria-hidden="true"></i>
+          </a>
+      {% endcase %}
+    {% endif %}
+  {% endfor %}
+{% endif %}
