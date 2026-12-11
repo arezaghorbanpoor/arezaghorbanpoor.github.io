@@ -2,34 +2,63 @@
 layout: page
 title: "Two-dimensional cavity-flow solver"
 permalink: /projects/cavity-flow/
-description: "A control-volume finite-element solver in MATLAB and Python, illustrated with cavity geometries, pressure contours, and velocity contours."
+description: "An open-source Python control-volume finite-element (CVFEM) solver for unsteady 2D incompressible flow and passive heat transport in baffled and lid-driven cavities."
 importance: 3
 img: /assets/img/projects/cavity-cover.webp
-img_alt: "Flow-field visualization from the two-dimensional cavity-flow study"
+img_alt: "Velocity-magnitude contour for baffled cavity configuration A"
 ---
 
-## CFD II project
+## Problem and cavity configurations
 
-The project investigated transient incompressible flow in five two-dimensional cavity geometries with inlets and outlets. Changes to the geometry and boundary placement allowed comparison of recirculation, pressure, and velocity distributions across cases.
+Internal flows with sudden expansions, baffles, and recirculating pockets are classic testbeds for incompressible Navier–Stokes solvers because pressure–velocity coupling, mass conservation across ports, and boundary-condition choices strongly affect the predicted vortices. I built an open-source Python solver (**cavity-flow**) for unsteady, two-dimensional incompressible flow and passive heat transport in a $1\text{ m} \times 1\text{ m}$ square domain—originating from my graduate CFD II coursework in MATLAB and re-implemented as a clean, standalone Python code.
+
+The solver supports six built-in geometries: five open baffled cavities **(a)–(e)** featuring an upper-left inlet of width $L/4$, an outlet port of width $L/4$, and an internal solid baffle wall that forces the through-flow to turn and form recirculation zones, plus a closed **lid-driven cavity (f)** for steady-flow validation.
 
 <figure class="my-4">
-  <img src="{{ '/assets/img/projects/cavity-geometries.webp' | relative_url }}" alt="Five cavity geometries with different inlet and outlet arrangements" class="img-fluid rounded d-block mx-auto" style="max-width: min(100%, 35rem)" loading="lazy">
-  <figcaption class="caption text-center">The five inlet and outlet configurations considered in the CFD II study.</figcaption>
+  <img src="{{ '/assets/img/projects/cavity-geometries.webp' | relative_url }}" alt="Five baffled cavity geometries (a) through (e) with different inlet, outlet, and solid-wall baffle placements" class="img-fluid rounded d-block mx-auto" style="max-width: min(100%, 35rem)" loading="lazy">
+  <figcaption class="caption text-center">The five open baffled cavity configurations (a)–(e), each with an $L/4$ inlet and $L/4$ outlet; the Python solver also includes a closed lid-driven cavity (f).</figcaption>
 </figure>
 
-## Numerical method
+## CVFEM formulation and heat transport
 
-I implemented a control-volume-based finite-element formulation for the Navier–Stokes equations in MATLAB, with pressure–velocity coupling and a separate energy-equation solution. The original report includes runs at Reynolds numbers of 100 and 1,000. I compared velocity predictions with benchmark results and later implemented the cavity-flow solver in Python as well.
+Following the pressure-based control-volume finite-element method (CVFEM) of Karimian and Schneider (1994), I discretized continuity and momentum on node-centered sub-control volumes built over bilinear quadrilateral elements (defaulting to a $45 \times 45$ Cartesian nodal grid). Rather than splitting velocity and pressure sequentially, the solver assembles and solves nodal $(u, v, p)$ **simultaneously** with a sparse direct linear solver at each nonlinear iteration, advancing in time with backward Euler until the largest scaled velocity and pressure changes between iterates drop to $\le 10^{-4}$.
 
-## Result visualizations
+For open cavities **(a)–(e)**, the outlet port accepts two selectable boundary treatments—extrapolating either $v$ or $u$ from the adjacent interior node while solving the complementary velocity component through the continuity row so outward mass flux is conserved. After the flow field converges for a time step, a decoupled scalar energy solve advances temperature relative to the stationary walls using the accepted conservative face mass fluxes, donor-cell convection, and thermal diffusion (with zero diffusive flux and inlet-temperature advective backflow at the outlet).
 
-The two examples below show contours taken from different cavity configurations. Dynamic pressure illustrates the distribution associated with the local flow speed, while the velocity-magnitude plot shows how the flow develops in a different inlet and outlet arrangement.
+| Component                | Specification                                                                                                                                  |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Discretization           | Pressure-based CVFEM on node-centered sub-control volumes of bilinear quadrilateral elements ($45 \times 45$ default grid)                     |
+| Coupling & time stepping | Coupled sparse direct solve for nodal $(u, v, p)$; backward Euler; nonlinear iterate tolerance $\le 10^{-4}$                                   |
+| Heat transport           | One-way passive scalar energy equation using accepted face mass fluxes, donor-cell convection, and diffusion                                   |
+| Built-in geometries      | 5 open baffled cavities (a–e) with configurable outlet treatments + 1 closed lid-driven cavity (f)                                             |
+| Reference benchmarks     | Karimian & Schneider (1994) formulation; Ghia, Ghia, & Shin (1982) lid-driven benchmark ($Re = 100, 1{,}000$)                                  |
+| Implementation & output  | Standalone Python (`cavity.py`, originated from MATLAB CFD II code); Matplotlib contours, vectors, and streamlines (+ optional Tecplot export) |
+
+## Verification and flow-field results
+
+I benchmarked lid-driven cavity velocity profiles against the classic reference data of Ghia, Ghia, and Shin (1982)—covering $Re = 100$ and $Re = 1{,}000$ in the original MATLAB study—and verified execution, nonlinear convergence, and inlet-to-outlet mass conservation to numerical precision in the Python release.
+
+The three flow visualizations below illustrate how internal baffle placement governs the through-flow path, pressure recovery, and trapped recirculation zones across configurations **(a)**, **(b)**, and **(d)**:
+
+<figure class="my-4">
+  <img src="{{ '/assets/img/projects/cavity-cover.webp' | relative_url }}" alt="Velocity-magnitude contour in cavity configuration A showing flow turning beneath the top vertical baffle" class="img-fluid rounded d-block mx-auto" style="max-width: min(100%, 35rem)" loading="lazy">
+  <figcaption class="caption text-center">Velocity magnitude ($\bar{V}$) for configuration (a): the upper-left jet deflects beneath the $L/2$ top vertical baffle before accelerating toward the upper-right outlet.</figcaption>
+</figure>
 
 <figure class="my-4">
   <img src="{{ '/assets/img/projects/cavity-dynamic-pressure.webp' | relative_url }}" alt="Dynamic-pressure contour in cavity configuration B" class="img-fluid rounded d-block mx-auto" style="max-width: min(100%, 35rem)" loading="lazy">
-  <figcaption class="caption text-center">Dynamic-pressure distribution for cavity configuration B.</figcaption>
+  <figcaption class="caption text-center">Dynamic-pressure distribution for configuration (b): the horizontal $L/2$ mid-height baffle forces a $180^\circ$ turn from the upper-left inlet to the lower-left outlet.</figcaption>
 </figure>
+
 <figure class="my-4">
-  <img src="{{ '/assets/img/projects/cavity-velocity.webp' | relative_url }}" alt="Velocity-magnitude contour in cavity configuration D" class="img-fluid rounded d-block mx-auto" style="max-width: min(100%, 35rem)" loading="lazy">
-  <figcaption class="caption text-center">Velocity magnitude for cavity configuration D.</figcaption>
+  <img src="{{ '/assets/img/projects/cavity-velocity.webp' | relative_url }}" alt="Horizontal velocity component U contour in cavity configuration D showing positive upper channel flow and negative lower recirculation pockets" class="img-fluid rounded d-block mx-auto" style="max-width: min(100%, 35rem)" loading="lazy">
+  <figcaption class="caption text-center">Horizontal velocity component ($U$) for configuration (d): flow accelerates across the narrow upper gap above the $3L/4$ bottom baffle while creating two negative-$U$ recirculation pockets below.</figcaption>
 </figure>
+
+## Scope and limitations
+
+The solver models laminar, two-dimensional incompressible flow on a uniform Cartesian nodal grid with one-way passive heat transport (no buoyancy or Boussinesq feedback from temperature to momentum). Inner nonlinear convergence checks verify each backward-Euler step independently, so reaching a physical steady state requires monitoring accepted fields across successive time steps.
+
+- [Python CVFEM source code and documentation (GitHub)](https://github.com/arezaghorbanpoor/cavity-flow)
+- [Karimian & Schneider (1994) — Pressure-based CVFEM formulation](https://doi.org/10.2514/3.533)
+- [Ghia, Ghia, & Shin (1982) — Lid-driven cavity benchmark](<https://doi.org/10.1016/0021-9991(82)90058-4>)
