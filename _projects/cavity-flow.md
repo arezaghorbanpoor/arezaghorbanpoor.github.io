@@ -36,7 +36,9 @@ For open cavities **(a)–(e)**, the outlet port accepts two selectable boundary
 
 ## Verification and flow-field results
 
-I benchmarked lid-driven cavity velocity profiles against the classic reference data of Ghia, Ghia, and Shin (1982)—covering $Re = 100$ and $Re = 1{,}000$ in the original MATLAB study—and verified execution, nonlinear convergence, and inlet-to-outlet mass conservation to numerical precision in the Python release.
+In the accompanying [technical report]({{ '/assets/pdf/cavity-flow-technical-report.pdf' | relative_url }}), I benchmarked the Python solver's lid-driven cavity **(f)** centerline velocity profiles against the tabulated reference data of Ghia, Ghia, and Shin (1982). At $Re = 100$ ($31 \times 31$ grid), the dimensionless centerline RMSEs are **$0.0021$** for $u/U$ (max error $0.0056$) and **$0.0011$** for $v/U$ (max error $0.0022$). At $Re = 1{,}000$ ($45 \times 45$ grid), the solver reproduces the sign changes and primary extrema locations with larger peak-velocity differences ($u/U$ RMSE $0.0562$, $v/U$ RMSE $0.0678$).
+
+For the open baffled cavity **(b)** ($45 \times 45$ grid, $t^* = t U_{\text{ref}}/L = 5$), both $Re = 50$ and $Re = 250$ close the integrated inlet-to-outlet mass balance to better than **$2 \times 10^{-13}$** relative error, with outflow-weighted relative temperatures $\theta/\theta_{\text{in}}$ of $0.722$ and $0.749$. Switching the extrapolated outlet velocity component at $Re = 250$ from normal (option b) to tangential (option a) shifts the peak outlet tangential speed from **$5.06$** to **$0.28$** times the inlet speed while keeping the global mass imbalance below $2 \times 10^{-13}$, showing that global flux conservation alone does not guarantee accuracy of the local outlet field.
 
 The three flow visualizations below illustrate how internal baffle placement governs the through-flow path, pressure recovery, and trapped recirculation zones across configurations **(a)**, **(b)**, and **(d)**:
 
@@ -59,6 +61,7 @@ The three flow visualizations below illustrate how internal baffle placement gov
 
 The solver models laminar, two-dimensional incompressible flow on a uniform Cartesian nodal grid with one-way passive heat transport (no buoyancy or Boussinesq feedback from temperature to momentum). Inner nonlinear convergence checks verify each backward-Euler step independently, so reaching a physical steady state requires monitoring accepted fields across successive time steps.
 
+- [Technical report: Flow and Heat Transport in Square Cavities Using a Control-Volume Finite-Element Method (PDF)]({{ '/assets/pdf/cavity-flow-technical-report.pdf' | relative_url }})
 - [Python CVFEM source code and documentation (GitHub)](https://github.com/arezaghorbanpoor/cavity-flow)
 - [Karimian & Schneider (1994) — Pressure-based CVFEM formulation](https://doi.org/10.2514/3.533)
 - [Ghia, Ghia, & Shin (1982) — Lid-driven cavity benchmark](<https://doi.org/10.1016/0021-9991(82)90058-4>)
